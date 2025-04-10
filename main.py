@@ -1,125 +1,68 @@
-from typing import Any
-import logging
-from datetime import datetime
-import httpx
+"""Main MCP server application."""
+import os
+from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.FileHandler('logs.txt'),
-        logging.StreamHandler()  # Also print to console
-    ]
+from tools import (
+    list_slack_channels,
+    send_slack_message,
+    get_alerts,
+    get_forecast
 )
+from tools.config import logger
 
-logger = logging.getLogger('weather_mcp')
+# Load environment variables
+load_dotenv()
+
+# Get Slack token from environment
+SLACK_BOT_TOKEN = os.environ.get('SLACK_BOT_TOKEN')
+if not SLACK_BOT_TOKEN:
+    raise ValueError("SLACK_BOT_TOKEN environment variable is required")
 
 # Initialize FastMCP server
-logger.info("Initializing FastMCP server...")
-mcp = FastMCP("weather")
-
-# Constants
-NWS_API_BASE = "https://api.weather.gov"
-USER_AGENT = "weather-app/1.0"
-
-
-async def make_nws_request(url: str) -> dict[str, Any] | None:
-    """Make a request to the NWS API with proper error handling."""
-    logger.debug(f"Making request to NWS API: {url}")
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Accept": "application/geo+json"
-    }
-    async with httpx.AsyncClient() as client:
-        try:
-            response = await client.get(url, headers=headers, timeout=30.0)
-            response.raise_for_status()
-            logger.debug(f"Successfully received response from NWS API: {url}")
-            return response.json()
-        except Exception as e:
-            logger.error(f"Error making request to NWS API: {url} - Error: {str(e)}")
-            return None
-
-
-def format_alert(feature: dict) -> str:
-    """Format an alert feature into a readable string."""
-    logger.debug(f"Formatting alert feature: {feature.get('id', 'unknown_id')}")
-    props = feature["properties"]
-    return f"""
-    Event: {props.get('event', 'Unknown')}
-    Area: {props.get('areaDesc', 'Unknown')}
-    Severity: {props.get('severity', 'Unknown')}
-    Description: {props.get('description', 'No description available')}
-    Instructions: {props.get('instruction', 'No specific instructions provided')}
-    """
+mcp = FastMCP("mcp_demo")
 
 
 @mcp.tool()
-async def get_alerts(state: str) -> str:
+async def slack_list_channels(limit: int = 100) -> str:
+    """List all channels in the Slack workspace.
+
+    Args:
+        limit: Maximum number of channels to return (default 100, max 1000)
+    """
+    return await list_slack_channels(SLACK_BOT_TOKEN, limit)
+
+
+@mcp.tool()
+async def slack_send_message(channel_id: str, text: str) -> str:
+    """Send a message to a Slack channel.
+
+    Args:
+        channel_id: The ID of the channel to send the message to
+        text: The message text to send
+    """
+    return await send_slack_message(SLACK_BOT_TOKEN, channel_id, text)
+
+
+@mcp.tool()
+async def weather_get_alerts(state: str) -> str:
     """Get weather alerts for a US state.
 
     Args:
         state: Two-letter US state code (e.g. CA, NY)
     """
-    logger.info(f"Getting weather alerts for state: {state}")
-    url = f"{NWS_API_BASE}/alerts/active/area/{state}"
-    data = await make_nws_request(url)
-
-    if not data or "features" not in data:
-        logger.warning(f"Unable to fetch alerts or no alerts found for state: {state}")
-        return "Unable to fetch alerts or no alerts found."
-
-    if not data["features"]:
-        logger.info(f"No active alerts for state: {state}")
-        return "No active alerts for this state."
-
-    alerts = [format_alert(feature) for feature in data["features"]]
-    logger.info(f"Returning {len(alerts)} alerts for state: {state}")
-    return "\n---\n".join(alerts)
+    return await get_alerts(state)
 
 
 @mcp.tool()
-async def get_forecast(latitude: float, longitude: float) -> str:
+async def weather_get_forecast(latitude: float, longitude: float) -> str:
     """Get weather forecast for a location.
 
     Args:
         latitude: Latitude of the location
         longitude: Longitude of the location
     """
-    logger.info(f"Getting weather forecast for location: ({latitude}, {longitude})")
-    # First get the forecast grid endpoint
-    points_url = f"{NWS_API_BASE}/points/{latitude},{longitude}"
-    points_data = await make_nws_request(points_url)
-
-
-    if not points_data:
-        logger.warning(f"Unable to fetch forecast data for location: ({latitude}, {longitude})")
-        return "Unable to fetch forecast data for this location."
-
-    # Get the forecast URL from the points response
-    forecast_url = points_data["properties"]["forecast"]
-    forecast_data = await make_nws_request(forecast_url)
-
-    if not forecast_data:
-        logger.warning(f"Unable to fetch detailed forecast for location: ({latitude}, {longitude})")
-        return "Unable to fetch detailed forecast."
-
-    # Format the periods into a readable forecast
-    periods = forecast_data["properties"]["periods"]
-    forecasts = []
-    for period in periods[:5]:  # Only show next 5 periods
-        forecast = f"""
-        {period['name']}:
-        Temperature: {period['temperature']}°{period['temperatureUnit']}
-        Wind: {period['windSpeed']} {period['windDirection']}
-        Forecast: {period['detailedForecast']}
-        """
-        forecasts.append(forecast)
-
-    logger.info(f"Returning forecast for location: ({latitude}, {longitude})")
-    return "\n---\n".join(forecasts)
+    return await get_forecast(latitude, longitude)
 
 
 if __name__ == "__main__":
