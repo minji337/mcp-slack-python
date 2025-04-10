@@ -1,0 +1,83 @@
+2025-04-10 23:20:33,524 - weather_mcp - INFO - Initializing FastMCP server...
+2025-04-10 23:20:33,529 - weather_mcp - INFO - Starting FastMCP server...
+2025-04-10 23:22:25,411 - weather_mcp - INFO - Initializing FastMCP server...
+2025-04-10 23:22:25,416 - weather_mcp - INFO - Starting FastMCP server...
+2025-04-10 23:22:25,423 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-04-10 23:22:27,072 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest
+2025-04-10 23:23:23,129 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:23:23,136 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:23:28,107 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:23:28,112 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:23:33,103 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:23:33,105 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:23:33,433 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:23:33,457 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:23:38,474 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:23:38,478 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:23:38,513 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-04-10 23:23:38,524 - weather_mcp - INFO - Getting weather forecast for location: (38.5816, -121.4944)
+2025-04-10 23:23:43,447 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:23:43,453 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:23:48,438 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:23:48,441 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:23:53,446 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:23:53,464 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:23:58,436 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:23:58,440 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:24:03,445 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:24:03,452 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:24:08,445 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:24:08,450 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:24:08,626 - weather_mcp - ERROR - Error making request to NWS API: https://api.weather.gov/points/38.5816,-121.4944 - Error: 
+2025-04-10 23:24:08,637 - weather_mcp - WARNING - Unable to fetch forecast data for location: (38.5816, -121.4944)
+2025-04-10 23:24:13,445 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:24:13,447 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:24:18,441 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:24:18,451 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:24:23,450 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:24:23,457 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:24:28,446 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:24:28,453 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:24:33,449 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:24:33,455 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:24:38,447 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:24:38,453 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:24:43,441 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:24:43,447 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:24:48,475 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:24:48,502 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:24:53,459 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:24:53,466 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:24:58,473 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:24:58,481 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:25:03,479 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:25:03,501 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:25:08,453 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:25:08,459 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:25:13,968 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:25:13,995 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:25:19,520 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:25:19,565 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:25:24,489 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:25:24,507 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:25:29,884 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:25:30,066 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:25:33,448 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:25:33,455 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:25:35,063 - mcp.server.lowlevel.server - INFO - Processing request of type CallToolRequest
+2025-04-10 23:25:35,068 - weather_mcp - INFO - Getting weather forecast for location: (38.5816, -121.4944)
+2025-04-10 23:25:35,592 - httpx - INFO - HTTP Request: GET https://api.weather.gov/points/38.5816,-121.4944 "HTTP/1.1 200 OK"
+2025-04-10 23:25:35,779 - httpx - INFO - HTTP Request: GET https://api.weather.gov/gridpoints/STO/41,68/forecast "HTTP/1.1 200 OK"
+2025-04-10 23:25:35,781 - weather_mcp - INFO - Returning forecast for location: (38.5816, -121.4944)
+2025-04-10 23:25:38,461 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:25:38,479 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:25:43,450 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:25:43,459 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:25:48,970 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:25:49,968 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:25:53,445 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:25:53,449 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:25:58,448 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:25:58,465 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest
+2025-04-10 23:26:03,454 - mcp.server.lowlevel.server - INFO - Processing request of type ListResourcesRequest
+2025-04-10 23:26:03,462 - mcp.server.lowlevel.server - INFO - Processing request of type ListPromptsRequest

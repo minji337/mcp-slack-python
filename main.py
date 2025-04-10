@@ -1,9 +1,23 @@
 from typing import Any
-
+import logging
+from datetime import datetime
 import httpx
 from mcp.server.fastmcp import FastMCP
 
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler('logs.txt'),
+        logging.StreamHandler()  # Also print to console
+    ]
+)
+
+logger = logging.getLogger('weather_mcp')
+
 # Initialize FastMCP server
+logger.info("Initializing FastMCP server...")
 mcp = FastMCP("weather")
 
 # Constants
@@ -13,6 +27,7 @@ USER_AGENT = "weather-app/1.0"
 
 async def make_nws_request(url: str) -> dict[str, Any] | None:
     """Make a request to the NWS API with proper error handling."""
+    logger.debug(f"Making request to NWS API: {url}")
     headers = {
         "User-Agent": USER_AGENT,
         "Accept": "application/geo+json"
@@ -21,13 +36,16 @@ async def make_nws_request(url: str) -> dict[str, Any] | None:
         try:
             response = await client.get(url, headers=headers, timeout=30.0)
             response.raise_for_status()
+            logger.debug(f"Successfully received response from NWS API: {url}")
             return response.json()
-        except Exception:
+        except Exception as e:
+            logger.error(f"Error making request to NWS API: {url} - Error: {str(e)}")
             return None
 
 
 def format_alert(feature: dict) -> str:
     """Format an alert feature into a readable string."""
+    logger.debug(f"Formatting alert feature: {feature.get('id', 'unknown_id')}")
     props = feature["properties"]
     return f"""
     Event: {props.get('event', 'Unknown')}
@@ -45,16 +63,20 @@ async def get_alerts(state: str) -> str:
     Args:
         state: Two-letter US state code (e.g. CA, NY)
     """
+    logger.info(f"Getting weather alerts for state: {state}")
     url = f"{NWS_API_BASE}/alerts/active/area/{state}"
     data = await make_nws_request(url)
 
     if not data or "features" not in data:
+        logger.warning(f"Unable to fetch alerts or no alerts found for state: {state}")
         return "Unable to fetch alerts or no alerts found."
 
     if not data["features"]:
+        logger.info(f"No active alerts for state: {state}")
         return "No active alerts for this state."
 
     alerts = [format_alert(feature) for feature in data["features"]]
+    logger.info(f"Returning {len(alerts)} alerts for state: {state}")
     return "\n---\n".join(alerts)
 
 
@@ -66,11 +88,14 @@ async def get_forecast(latitude: float, longitude: float) -> str:
         latitude: Latitude of the location
         longitude: Longitude of the location
     """
+    logger.info(f"Getting weather forecast for location: ({latitude}, {longitude})")
     # First get the forecast grid endpoint
     points_url = f"{NWS_API_BASE}/points/{latitude},{longitude}"
     points_data = await make_nws_request(points_url)
 
+
     if not points_data:
+        logger.warning(f"Unable to fetch forecast data for location: ({latitude}, {longitude})")
         return "Unable to fetch forecast data for this location."
 
     # Get the forecast URL from the points response
@@ -78,6 +103,7 @@ async def get_forecast(latitude: float, longitude: float) -> str:
     forecast_data = await make_nws_request(forecast_url)
 
     if not forecast_data:
+        logger.warning(f"Unable to fetch detailed forecast for location: ({latitude}, {longitude})")
         return "Unable to fetch detailed forecast."
 
     # Format the periods into a readable forecast
@@ -92,10 +118,11 @@ async def get_forecast(latitude: float, longitude: float) -> str:
         """
         forecasts.append(forecast)
 
+    logger.info(f"Returning forecast for location: ({latitude}, {longitude})")
     return "\n---\n".join(forecasts)
 
 
 if __name__ == "__main__":
     # Initialize and run the server
-    print("Starting FastMCP server...")
+    logger.info("Starting FastMCP server...")
     mcp.run(transport='stdio')
