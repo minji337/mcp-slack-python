@@ -2,3 +2,5 @@
 .venv
 .env
 logs.txt
+__pycache__/
+*.pyc

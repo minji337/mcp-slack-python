@@ -1,80 +1,61 @@
-# MCP Demo
+# MCP Slack Python
 
-This repository contains the MCP (Model Control Protocol) demonstration project.
+Slack API를 활용한 MCP(Model Context Protocol) 서버입니다. FastMCP를 사용하여 Slack 워크스페이스와 상호작용할 수 있는 다양한 도구를 제공합니다.
 
-## Project Structure
+## 기능
 
-```
-mcp-demo/
-├── main.py         # Main application entry point
-├── tools/          # Utility tools and helper functions
-├── tests/          # Test suite
-├── .env           # Environment variables (not tracked in git)
-└── pyproject.toml  # Project dependencies and configuration
-```
+- **채널 목록 조회** - 워크스페이스의 모든 채널 목록 가져오기
+- **메시지 전송** - 채널에 메시지 보내기 (스레드 답글 지원)
+- **메시지 조회** - 채널의 최근 메시지 가져오기
+- **리액션 추가** - 메시지에 이모지 리액션 달기
+- **스레드 답글 조회** - 특정 메시지의 스레드 답글 가져오기
+- **사용자 목록 조회** - 워크스페이스의 모든 사용자 목록 가져오기
+- **사용자 프로필 조회** - 특정 사용자의 상세 정보 가져오기
 
-## Setup
-
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   cd mcp-demo
-   ```
-
-2. Install uv (if not already installed):
-   ```bash
-   curl -LsSf https://astral.sh/uv/install.sh | sh
-   ```
-
-3. Create and activate virtual environment using uv:
-   ```bash
-   uv venv
-   source .venv/bin/activate  # On Unix/macOS
-   # OR
-   .venv\Scripts\activate     # On Windows
-   ```
-
-4. Install dependencies using uv:
-   ```bash
-   uv pip install -e .
-   ```
-
-5. Configure environment variables:
-   ```bash
-   cp .env.example .env
-   # Edit .env with your configuration
-   ```
-
-## Running the Application
-
-1. Activate the virtual environment (if not already activated):
-   ```bash
-   source .venv/bin/activate  # On Unix/macOS
-   # OR
-   .venv\Scripts\activate     # On Windows
-   ```
-
-2. Run the main application:
-   ```bash
-   python main.py
-   ```
-
-## Running Tests
-
-To run the test suite:
+## 설치
 
 ```bash
-pytest
+pip install -r requirements.txt
 ```
 
-## Development
+## 환경 설정
 
-This project uses:
-- Python for the core implementation
-- uv for dependency management and virtual environments
-- pytest for testing
-- pyproject.toml for project configuration
+프로젝트 루트 또는 상위 디렉토리에 `.env` 파일을 생성하고 Slack Bot 토큰을 설정합니다:
 
-## License
+```
+SLACK_BOT_TOKEN=xoxb-your-bot-token
+```
 
-[Add your license information here]
+### Slack Bot 토큰 발급 방법
+
+1. [Slack API](https://api.slack.com/apps)에서 새 앱 생성
+2. OAuth & Permissions에서 Bot Token Scopes 추가:
+   - `channels:read` - 채널 목록 조회
+   - `channels:history` - 채널 메시지 조회
+   - `chat:write` - 메시지 전송
+   - `reactions:write` - 리액션 추가
+   - `users:read` - 사용자 정보 조회
+3. 워크스페이스에 앱 설치
+4. Bot User OAuth Token 복사
+
+## 실행
+
+```bash
+python main.py
+```
+
+## MCP 도구 목록
+
+| 도구 | 설명 |
+|------|------|
+| `slack_list_channels` | 워크스페이스의 채널 목록 조회 |
+| `slack_send_message` | 채널에 메시지 전송 |
+| `slack_get_messages` | 채널의 최근 메시지 조회 |
+| `slack_add_reaction` | 메시지에 리액션 추가 |
+| `slack_get_thread_replies` | 스레드 답글 조회 |
+| `slack_get_users` | 사용자 목록 조회 |
+| `slack_get_user_profile` | 사용자 프로필 조회 |
+
+## 라이선스
+
+MIT License

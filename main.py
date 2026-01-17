@@ -1,5 +1,6 @@
-"""Main MCP server application."""
+"""메인 MCP 서버 애플리케이션"""
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
 
@@ -7,77 +8,103 @@ from tools import (
     list_slack_channels,
     send_slack_message,
     get_channel_messages,
-    get_alerts,
-    get_forecast
+    add_reaction,
+    get_thread_replies,
+    get_users,
+    get_user_profile
 )
 from tools.config import logger
 
-# Load environment variables
-load_dotenv()
+# 상위 디렉토리의 .env 파일 로드
+env_path = Path(__file__).parent.parent / '.env'
+load_dotenv(env_path)
 
-# Get Slack token from environment
+# 환경 변수에서 Slack 토큰 가져오기
 SLACK_BOT_TOKEN = os.environ.get('SLACK_BOT_TOKEN')
 if not SLACK_BOT_TOKEN:
-    raise ValueError("SLACK_BOT_TOKEN environment variable is required")
+    raise ValueError("SLACK_BOT_TOKEN 환경 변수가 필요합니다")
 
-# Initialize FastMCP server
-mcp = FastMCP("mcp_demo")
+# FastMCP 서버 초기화
+mcp = FastMCP("slack_mcp")
 
 
 @mcp.tool()
 async def slack_list_channels(limit: int = 100) -> str:
-    """List all channels in the Slack workspace.
+    """Slack 워크스페이스의 모든 채널 목록 조회
 
     Args:
-        limit: Maximum number of channels to return (default 100, max 1000)
+        limit: 반환할 최대 채널 수 (기본값 100, 최대 1000)
     """
     return await list_slack_channels(SLACK_BOT_TOKEN, limit)
 
 
 @mcp.tool()
-async def slack_send_message(channel_id: str, text: str) -> str:
-    """Send a message to a Slack channel.
+async def slack_send_message(channel_id: str, text: str, thread_ts: str = None) -> str:
+    """Slack 채널에 메시지 전송
 
     Args:
-        channel_id: The ID of the channel to send the message to
-        text: The message text to send
+        channel_id: 메시지를 보낼 채널 ID
+        text: 전송할 메시지 텍스트
+        thread_ts: 스레드 타임스탬프 (스레드 답글인 경우, 선택사항)
     """
-    return await send_slack_message(SLACK_BOT_TOKEN, channel_id, text)
+    return await send_slack_message(SLACK_BOT_TOKEN, channel_id, text, thread_ts)
 
 
 @mcp.tool()
 async def slack_get_messages(channel_id: str, limit: int = 50) -> str:
-    """Get recent messages from a Slack channel.
+    """Slack 채널의 최근 메시지 조회
 
     Args:
-        channel_id: The ID of the channel to get messages from
-        limit: Maximum number of messages to return (default 50, max 1000)
+        channel_id: 메시지를 가져올 채널 ID
+        limit: 반환할 최대 메시지 수 (기본값 50, 최대 1000)
     """
     return await get_channel_messages(SLACK_BOT_TOKEN, channel_id, limit)
 
 
 @mcp.tool()
-async def weather_get_alerts(state: str) -> str:
-    """Get weather alerts for a US state.
+async def slack_add_reaction(channel_id: str, timestamp: str, emoji: str) -> str:
+    """메시지에 리액션 이모지 추가
 
     Args:
-        state: Two-letter US state code (e.g. CA, NY)
+        channel_id: 메시지가 있는 채널 ID
+        timestamp: 메시지 타임스탬프
+        emoji: 추가할 이모지 이름 (콜론 없이, 예: 'thumbsup')
     """
-    return await get_alerts(state)
+    return await add_reaction(SLACK_BOT_TOKEN, channel_id, timestamp, emoji)
 
 
 @mcp.tool()
-async def weather_get_forecast(latitude: float, longitude: float) -> str:
-    """Get weather forecast for a location.
+async def slack_get_thread_replies(channel_id: str, thread_ts: str) -> str:
+    """메시지 스레드의 모든 답글 조회
 
     Args:
-        latitude: Latitude of the location
-        longitude: Longitude of the location
+        channel_id: 스레드가 있는 채널 ID
+        thread_ts: 스레드의 부모 메시지 타임스탬프
     """
-    return await get_forecast(latitude, longitude)
+    return await get_thread_replies(SLACK_BOT_TOKEN, channel_id, thread_ts)
+
+
+@mcp.tool()
+async def slack_get_users(limit: int = 100) -> str:
+    """워크스페이스의 모든 사용자 목록 조회
+
+    Args:
+        limit: 반환할 최대 사용자 수 (기본값 100, 최대 1000)
+    """
+    return await get_users(SLACK_BOT_TOKEN, limit)
+
+
+@mcp.tool()
+async def slack_get_user_profile(user_id: str) -> str:
+    """특정 사용자의 상세 프로필 정보 조회
+
+    Args:
+        user_id: 조회할 사용자 ID
+    """
+    return await get_user_profile(SLACK_BOT_TOKEN, user_id)
 
 
 if __name__ == "__main__":
-    # Initialize and run the server
+    # 서버 초기화 및 실행
     logger.info("Starting FastMCP server...")
     mcp.run(transport='stdio')

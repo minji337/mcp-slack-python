@@ -1,11 +1,20 @@
-"""MCP tools package."""
-from .slack_tools import list_slack_channels, send_slack_message, get_channel_messages
-from .weather_tools import get_alerts, get_forecast
+"""MCP 도구 패키지"""
+from .slack_tools import (
+    list_slack_channels,
+    send_slack_message,
+    get_channel_messages,
+    add_reaction,
+    get_thread_replies,
+    get_users,
+    get_user_profile
+)
 
 __all__ = [
     'list_slack_channels',
     'send_slack_message',
     'get_channel_messages',
-    'get_alerts',
-    'get_forecast',
+    'add_reaction',
+    'get_thread_replies',
+    'get_users',
+    'get_user_profile',
 ]
