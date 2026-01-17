@@ -3,13 +3,16 @@ import asyncio
 import json
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
+import os
 
 async def main():
     # Server parameters - path to main.py
     server_params = StdioServerParameters(
         command="python",
         args=["main.py"],
-        env=None
+        env={
+            "SLACK_BOT_TOKEN": os.getenv("SLACK_BOT_TOKEN"),
+        }
     )
 
     print("=== MCP Client Test ===\n")
