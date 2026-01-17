@@ -40,18 +40,3 @@ async def make_slack_request(
                 f"Error making request to Slack API: {endpoint} - Error: {str(e)}"
             )
             return None
-
-
-async def make_nws_request(url: str) -> dict[str, Any] | None:
-    """적절한 에러 처리와 함께 NWS API에 요청"""
-    logger.debug(f"Making request to NWS API: {url}")
-    headers = {"User-Agent": USER_AGENT, "Accept": "application/geo+json"}
-    async with httpx.AsyncClient() as client:
-        try:
-            response = await client.get(url, headers=headers, timeout=30.0)
-            response.raise_for_status()
-            logger.debug(f"Successfully received response from NWS API: {url}")
-            return response.json()
-        except Exception as e:
-            logger.error(f"Error making request to NWS API: {url} - Error: {str(e)}")
-            return None

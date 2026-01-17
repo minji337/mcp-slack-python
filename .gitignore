@@ -1,6 +1,7 @@
 .idea
 .venv
 .env
+.claude/
 logs.txt
 __pycache__/
 *.pyc

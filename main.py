@@ -1,7 +1,5 @@
 """메인 MCP 서버 애플리케이션"""
 import os
-from pathlib import Path
-from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
 
 from tools import (
@@ -14,10 +12,6 @@ from tools import (
     get_user_profile
 )
 from tools.config import logger
-
-# 상위 디렉토리의 .env 파일 로드
-env_path = Path(__file__).parent.parent / '.env'
-load_dotenv(env_path)
 
 # 환경 변수에서 Slack 토큰 가져오기
 SLACK_BOT_TOKEN = os.environ.get('SLACK_BOT_TOKEN')

@@ -1,0 +1,10 @@
+[project]
+name = "mcp-slack-python"
+version = "0.1.0"
+description = "Slack MCP Server - Slack API를 활용한 MCP 서버"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.28.1",
+    "mcp[cli]>=1.6.0",
+]

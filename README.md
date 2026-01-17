@@ -14,16 +14,25 @@ Slack API를 활용한 MCP(Model Context Protocol) 서버입니다. FastMCP를 �
 
 ## 설치
 
+### 단독 프로젝트로 사용
+
 ```bash
-pip install -r requirements.txt
+uv sync
+```
+
+### 다른 uv 프로젝트에서 사용
+
+```bash
+# 로컬 패키지로 추가
+uv add ./mcp-slack-python
 ```
 
 ## 환경 설정
 
-프로젝트 루트 또는 상위 디렉토리에 `.env` 파일을 생성하고 Slack Bot 토큰을 설정합니다:
+환경 변수로 Slack Bot 토큰을 설정합니다:
 
-```
-SLACK_BOT_TOKEN=xoxb-your-bot-token
+```bash
+export SLACK_BOT_TOKEN=xoxb-your-bot-token
 ```
 
 ### Slack Bot 토큰 발급 방법
